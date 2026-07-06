@@ -90,7 +90,7 @@ MonoBehaviour:
     m_Value: {x: 1, y: 0.9748685, z: 0.9940485, w: 0}
   gain:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 0.9446985, z: 0.9920772, w: 0}
+    m_Value: {x: 1, y: 0.8980238, z: 0.94437873, w: 0}
 --- !u!114 &-3777945919592585144
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -103,7 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3eb4b772797da9440885e8bd939e9560, type: 3}
   m_Name: ColorCurves
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ColorCurves
-  active: 1
+  active: 0
   master:
     m_OverrideState: 1
     m_Value:
