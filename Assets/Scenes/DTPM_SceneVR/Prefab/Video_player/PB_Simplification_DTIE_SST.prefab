@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 9202052983014244479}
   - component: {fileID: 5216985368921953145}
   m_Layer: 5
-  m_Name: PB_VideoPlayer
+  m_Name: PB_Simplification_DTIE_SST
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
