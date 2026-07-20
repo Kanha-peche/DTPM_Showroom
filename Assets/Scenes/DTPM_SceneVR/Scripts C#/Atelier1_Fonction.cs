@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -50,12 +51,26 @@ public class Atelier1_Fonction : MonoBehaviour
     [Tooltip("Objet du bouton Valider. Caché tant que les 6 sockets ne sont pas remplis.")]
     [SerializeField] private GameObject validateButton;
 
-    [Header("Message d'erreur")]
-    [Tooltip("Objet activé quand la composition est fausse.")]
-    [SerializeField] private GameObject wrongMessage;
-    [Tooltip("(Optionnel) Champ texte TMP pour afficher le message.")]
-    [SerializeField] private TMP_Text wrongMessageText;
+    [Header("Message d'erreur (prefab)")]
+    [Tooltip("Prefab du message affiché quand la composition est fausse.")]
+    [SerializeField] private GameObject wrongMessagePrefab;
+    [Tooltip("(Optionnel) Point d'apparition. Si vide, le prefab garde sa position d'origine.")]
+    [SerializeField] private Transform wrongMessageSpawnPoint;
+    [Tooltip("Instancier le message comme enfant du point d'apparition.")]
+    [SerializeField] private bool parentToSpawnPoint = true;
     [SerializeField] private string wrongMessageContent = "Ce ne sont pas les bonnes solutions";
+
+    [Header("Message de victoire (prefab)")]
+    [Tooltip("Prefab du message affiché quand la composition est correcte.")]
+    [SerializeField] private GameObject correctMessagePrefab;
+    [Tooltip("(Optionnel) Point d'apparition. Si vide, le prefab garde sa position d'origine.")]
+    [SerializeField] private Transform correctMessageSpawnPoint;
+    [SerializeField] private bool parentToSpawnPointCorrectMessage = true;
+    [SerializeField] private string correctMessageContent = "GG WP";
+
+    // Instance courante du message (null si aucun message affiché).
+    private GameObject _wrongMessageInstance;
+    private GameObject _correctMessageInstance;
 
     [Header("Événements")]
     [Tooltip("Invoqué quand la composition est correcte (activité gagnée).")]
@@ -91,7 +106,6 @@ public class Atelier1_Fonction : MonoBehaviour
     private void Start()
     {
         if (validateButton != null) validateButton.SetActive(false);
-        if (wrongMessageText != null) wrongMessageText.text = wrongMessageContent;
         HideWrongMessage();
     }
 
@@ -111,6 +125,7 @@ public class Atelier1_Fonction : MonoBehaviour
 
         // Toute modification masque le message d'erreur précédent.
         HideWrongMessage();
+        HideCorrectMessage();
 
         bool allFilled = AreAllSocketsFilled();
         if (validateButton != null) validateButton.SetActive(allFilled);
@@ -140,6 +155,8 @@ public class Atelier1_Fonction : MonoBehaviour
             if (validateButton != null) validateButton.SetActive(false);
             HideWrongMessage();
             onActivityCompleted?.Invoke();
+            ShowCongratulationMessage();
+            Debug.Log("ca marche !");
         }
         else
         {
@@ -179,14 +196,67 @@ public class Atelier1_Fonction : MonoBehaviour
 
     // ---------------------------------------------------------------------
 
+
+    private void ShowCongratulationMessage()
+    {
+        if (correctMessagePrefab == null) return;
+
+        if (_correctMessageInstance != null) return;
+
+        if(correctMessageSpawnPoint != null)
+        {
+            _correctMessageInstance = Instantiate(
+                correctMessagePrefab,
+                correctMessageSpawnPoint.position,
+                correctMessageSpawnPoint.rotation,
+                parentToSpawnPointCorrectMessage ? correctMessageSpawnPoint : null);
+        }
+        else
+        {
+            _correctMessageInstance = Instantiate(correctMessagePrefab);
+        }
+        //var text = _correctMessageInstance.GetComponentInChildren<TMP_Text>();
+        //if (text != null) text.text = correctMessageContent;
+    }
+
     private void ShowWrongMessage()
     {
-        if (wrongMessageText != null) wrongMessageText.text = wrongMessageContent;
-        if (wrongMessage != null) wrongMessage.SetActive(true);
+        if (wrongMessagePrefab == null) return;
+
+        // Évite les doublons : un seul message affiché à la fois.
+        if (_wrongMessageInstance != null) return;
+
+        if (wrongMessageSpawnPoint != null)
+        {
+            _wrongMessageInstance = Instantiate(
+                wrongMessagePrefab,
+                wrongMessageSpawnPoint.position,
+                wrongMessageSpawnPoint.rotation,
+                parentToSpawnPoint ? wrongMessageSpawnPoint : null);
+        }
+        else
+        {
+            _wrongMessageInstance = Instantiate(wrongMessagePrefab);
+        }
+
+        // Renseigne le texte si le prefab contient un champ TMP.
+        //var text = _wrongMessageInstance.GetComponentInChildren<TMP_Text>();
+        //if (text != null) text.text = wrongMessageContent;
     }
 
     private void HideWrongMessage()
     {
-        if (wrongMessage != null) wrongMessage.SetActive(false);
+        if (_wrongMessageInstance == null) return;
+
+        Destroy(_wrongMessageInstance);
+        _wrongMessageInstance = null;
+    }
+
+    private void HideCorrectMessage()
+    {
+        if (_correctMessageInstance == null) return;
+
+        Destroy(_correctMessageInstance);
+        _correctMessageInstance = null;
     }
 }

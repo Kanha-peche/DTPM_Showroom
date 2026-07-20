@@ -5816,9 +5816,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1894824806}
-  - {fileID: 537996720}
   - {fileID: 826341653}
+  - {fileID: 537996720}
   - {fileID: 1157030051}
+  - {fileID: 1657948566}
   m_Father: {fileID: 1801743026}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &681026921
@@ -7605,6 +7606,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 827898524}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &843400155
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 843400156}
+  m_Layer: 0
+  m_Name: Spawn_Message_Victoire
+  m_TagString: Untagged
+  m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &843400156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 843400155}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -4.385, y: 0.346, z: 1.698}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1657948566}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &846241327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11707,7 +11739,7 @@ GameObject:
   - component: {fileID: 1157030053}
   - component: {fileID: 1157030052}
   m_Layer: 0
-  m_Name: Canvas
+  m_Name: Canvas_Bouton_Validation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13503,6 +13535,37 @@ Transform:
   - {fileID: 1510354422}
   m_Father: {fileID: 537996720}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1271266141
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1271266142}
+  m_Layer: 0
+  m_Name: Spawn_Message_Erreur
+  m_TagString: Untagged
+  m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1271266142
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1271266141}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -4.385, y: 0.346, z: 1.698}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1657948566}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &1279686492
 GameObject:
   m_ObjectHideFlags: 0
@@ -16486,7 +16549,7 @@ GameObject:
   - component: {fileID: 1560546351}
   - component: {fileID: 1560546350}
   m_Layer: 0
-  m_Name: B_Validation
+  m_Name: Bouton_Validation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16555,7 +16618,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1560546351}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1657948567}
+        m_TargetAssemblyTypeName: Atelier1_Fonction, Assembly-CSharp
+        m_MethodName: ValidateComposition
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1560546351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16945,6 +17020,92 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1631385701}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1657948565
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1657948566}
+  - component: {fileID: 1657948567}
+  m_Layer: 0
+  m_Name: Validation_Atelier_Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1657948566
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1657948565}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1271266142}
+  - {fileID: 843400156}
+  m_Father: {fileID: 623353813}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1657948567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1657948565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6e6ce29ab136284398a9f8dd11cd9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Atelier1_Fonction
+  slots:
+  - socket: {fileID: 2030633678220931186}
+    acceptedSolutions:
+    - {fileID: 1558185863}
+    - {fileID: 1265150083}
+  - socket: {fileID: 8526605860692356362}
+    acceptedSolutions:
+    - {fileID: 1558185863}
+    - {fileID: 1265150083}
+  - socket: {fileID: 5964230021612126303}
+    acceptedSolutions:
+    - {fileID: 1083151676}
+    - {fileID: 51473330}
+  - socket: {fileID: 457676523738527545}
+    acceptedSolutions:
+    - {fileID: 1083151676}
+    - {fileID: 51473330}
+  - socket: {fileID: 4020935289027709730}
+    acceptedSolutions:
+    - {fileID: 1408889155}
+    - {fileID: 1336449178}
+  - socket: {fileID: 6943106066811951564}
+    acceptedSolutions:
+    - {fileID: 1336449178}
+    - {fileID: 1408889155}
+  validateButton: {fileID: 1560546348}
+  wrongMessagePrefab: {fileID: 3408218938248502130, guid: f8de003d8a713d84490a783d5d9c01bb, type: 3}
+  wrongMessageSpawnPoint: {fileID: 1271266142}
+  parentToSpawnPoint: 1
+  wrongMessageContent: Ce ne sont pas les bonnes solutions
+  correctMessagePrefab: {fileID: 3408218938248502130, guid: e0cc19af9f9666a489a5730ee2b40aaa, type: 3}
+  correctMessageSpawnPoint: {fileID: 843400156}
+  parentToSpawnPointCorrectMessage: 1
+  correctMessageContent: 
+  onActivityCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  onWrongComposition:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1672472425
 GameObject:
   m_ObjectHideFlags: 0
@@ -20136,6 +20297,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 84b91441de76a984a936cd726a132d56, type: 3}
+--- !u!114 &457676523738527545 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4513825094933432372, guid: 84b91441de76a984a936cd726a132d56, type: 3}
+  m_PrefabInstance: {fileID: 457676523738527544}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60523e0647cc6ab43acc73cb266a32a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor
 --- !u!4 &543450651654090715 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2213618668460757272, guid: edc6f7aeca49e6b45a6f12c966a251c6, type: 3}
@@ -20202,6 +20374,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d589c6f5e1e5e2e4c8dbcea42b0acb51, type: 3}
+--- !u!114 &2030633678220931186 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4627652872658727858, guid: d589c6f5e1e5e2e4c8dbcea42b0acb51, type: 3}
+  m_PrefabInstance: {fileID: 2030633678220931185}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60523e0647cc6ab43acc73cb266a32a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor
 --- !u!223 &2217019088974018975
 Canvas:
   m_ObjectHideFlags: 0
@@ -20325,6 +20508,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 15499c7d459535841a999bb72d034663, type: 3}
+--- !u!114 &4020935289027709730 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4109276393279956644, guid: 15499c7d459535841a999bb72d034663, type: 3}
+  m_PrefabInstance: {fileID: 4020935289027709729}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60523e0647cc6ab43acc73cb266a32a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor
 --- !u!1001 &4353017738841925615
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21672,6 +21866,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c7250b5586111cd47a3a63b17816f96a, type: 3}
+--- !u!114 &5964230021612126303 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 877690093703107447, guid: c7250b5586111cd47a3a63b17816f96a, type: 3}
+  m_PrefabInstance: {fileID: 5964230021612126302}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60523e0647cc6ab43acc73cb266a32a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor
 --- !u!1001 &6943106066811951563
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21733,6 +21938,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8fe38172dbf613d40bd71b6bb67ce5f9, type: 3}
+--- !u!114 &6943106066811951564 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7703154714347389861, guid: 8fe38172dbf613d40bd71b6bb67ce5f9, type: 3}
+  m_PrefabInstance: {fileID: 6943106066811951563}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60523e0647cc6ab43acc73cb266a32a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor
 --- !u!1001 &8526605860692356361
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21794,6 +22010,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 018b776162c3e3d4db73eea06c6d23af, type: 3}
+--- !u!114 &8526605860692356362 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3585466079249021884, guid: 018b776162c3e3d4db73eea06c6d23af, type: 3}
+  m_PrefabInstance: {fileID: 8526605860692356361}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60523e0647cc6ab43acc73cb266a32a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor
 --- !u!224 &8616724689656554549
 RectTransform:
   m_ObjectHideFlags: 0
