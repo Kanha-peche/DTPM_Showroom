@@ -6530,7 +6530,7 @@ GameObject:
   - component: {fileID: 4145313868883648679}
   - component: {fileID: 6315763324542743341}
   m_Layer: 0
-  m_Name: Spatial Panel Manipulator UI Examples
+  m_Name: PFB_Spatial_Panel_Manipulator_UI_Examples
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

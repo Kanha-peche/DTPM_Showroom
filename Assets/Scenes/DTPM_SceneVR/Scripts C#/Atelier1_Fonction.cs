@@ -44,7 +44,7 @@ public class Atelier1_Fonction : MonoBehaviour
         public GameObject[] acceptedSolutions;
     }
 
-    [Header("Sockets (6 au total : 2 par irritant)")]
+    [Header("Sockets XR pour les cartes")]
     [SerializeField] private SocketSlot[] slots = new SocketSlot[6];
 
     [Header("Bouton de validation")]
