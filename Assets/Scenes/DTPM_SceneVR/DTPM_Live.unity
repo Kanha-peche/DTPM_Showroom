@@ -13930,6 +13930,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 133233592}
+    - target: {fileID: 7593928962683347679, guid: 29b7456ac9885ff47849f95d2816d7c3, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7773240863989076822, guid: 29b7456ac9885ff47849f95d2816d7c3, type: 3}
       propertyPath: m_Mesh
       value: 
